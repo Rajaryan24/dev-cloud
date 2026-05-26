@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp-task1
+  template:
+    metadata:
+      labels:
+        app: myapp-task1
+    spec:
+      containers:
+      - name: myapp
+        image: myapp:v1
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
+        env:
+        - name: VERSION
+          value: "CI/CD TASK"
